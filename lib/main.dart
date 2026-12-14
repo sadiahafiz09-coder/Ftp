@@ -249,7 +249,7 @@ class _FtpBrowserState extends State<FtpBrowser> {
     try {
       final l = await ftp.listDirectoryContent();
       l.sort((a, b) {
-        if (a.type != b.type) return a.type == FTPEntryType.DIR ? -1 : 1;
+        if (a.type != b.type) return a.type.toString().toLowerCase().contains('dir') ? -1 : 1;
         return (a.name ?? '').toLowerCase().compareTo((b.name ?? '').toLowerCase());
       });
       setState(() { items = l.where((e) => e.name != '.' && e.name != '..').toList(); loading = false; });
@@ -306,7 +306,7 @@ class _FtpBrowserState extends State<FtpBrowser> {
                       itemBuilder: (_, i) {
                         final e = items[i];
                         final name = e.name ?? '';
-                        final isDir = e.type == FTPEntryType.DIR;
+                        final isDir = e.type.toString().toLowerCase().contains('dir');
                         final ext = name.contains('.') ? name.split('.').last.toLowerCase() : '';
                         final isVideo = videoExt.contains(ext);
                         return ListTile(
